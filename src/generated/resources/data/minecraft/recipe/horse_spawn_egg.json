@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "b": {
+      "item": "minecraft:bone"
+    },
+    "l": {
+      "item": "bonelesshorse:liquid_horse_bucket"
+    }
+  },
+  "pattern": [
+    "bbb",
+    "blb",
+    "bbb"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:horse_spawn_egg"
+  }
+}

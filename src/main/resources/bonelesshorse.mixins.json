@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "com.bonelessdev.bonelesshorse.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "HorseMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

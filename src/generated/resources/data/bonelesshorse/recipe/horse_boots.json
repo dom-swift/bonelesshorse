@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "b": {
+      "item": "minecraft:bone"
+    },
+    "l": {
+      "item": "bonelesshorse:liquid_horse_bucket"
+    }
+  },
+  "pattern": [
+    "blb",
+    "b b"
+  ],
+  "result": {
+    "count": 1,
+    "id": "bonelesshorse:horse_boots"
+  }
+}
