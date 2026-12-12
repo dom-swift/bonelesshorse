@@ -3,6 +3,7 @@ package com.bonelessdev.bonelesshorse.mixin;
 import com.bonelessdev.bonelesshorse.BonelessHorse;
 import com.bonelessdev.bonelesshorse.entity.Glueable;
 import com.bonelessdev.bonelesshorse.entity.FreezableWalkAnimation;
+import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
@@ -10,6 +11,7 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -81,6 +83,28 @@ public abstract class LivingEntityMixin implements Glueable {
         ((FreezableWalkAnimation) self.walkAnimation).bonelesshorse$setFrozen(glued);
         if (glued) {
             // Keep the stride position and strength; resume vanilla updates on expiry.
+            ci.cancel();
+        }
+    }
+
+    @Inject(method = "lookAt", at = @At("HEAD"), cancellable = true)
+    private void bonelesshorse$glueTurning(EntityAnchorArgument.Anchor anchor, Vec3 vec3, CallbackInfo ci){
+        AttributeInstance speed = this.getAttribute(Attributes.MOVEMENT_SPEED);
+        boolean glued = speed != null && speed.hasModifier(SPEED_MODIFIER_GLUE_ID);
+        if(glued) {
+            // Should stop the entity from rotating.
+            // Mobs typically always look at the player they're following, now they stay frozen.
+            ci.cancel();
+        }
+    }
+
+    @Inject(method = "lerpHeadTo", at = @At("HEAD"), cancellable = true)
+    private void bonelesshorse$glueTurningHead(float f, int i, CallbackInfo ci){
+        AttributeInstance speed = this.getAttribute(Attributes.MOVEMENT_SPEED);
+        boolean glued = speed != null && speed.hasModifier(SPEED_MODIFIER_GLUE_ID);
+        if(glued) {
+            // Should stop the entity from rotating.
+            // Mobs typically always look at the player they're following, now they stay frozen.
             ci.cancel();
         }
     }
