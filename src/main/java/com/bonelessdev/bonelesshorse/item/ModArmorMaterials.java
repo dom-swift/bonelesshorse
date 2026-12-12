@@ -27,4 +27,11 @@ public class ModArmorMaterials {
       }), 20, SoundEvents.ARMOR_EQUIP_LEATHER, () -> Ingredient.of(Tags.Items.LEATHERS),
           List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(BonelessHorse.MODID, "horse"))),
           0, 0));
+
+  public static final Holder<ArmorMaterial> GLUE_ARMOR_MATERIAL = ARMOR_MATERIALS.register("glue",
+      () -> new ArmorMaterial(Util.make(new EnumMap<>(ArmorItem.Type.class), map -> {
+        map.put(ArmorItem.Type.BOOTS, 2);
+      }), 15, SoundEvents.ARMOR_EQUIP_LEATHER, () -> Ingredient.of(ModItems.GLUE),
+          List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(BonelessHorse.MODID, "glue"))),
+          0, 100));
 }

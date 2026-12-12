@@ -32,14 +32,15 @@ public class HorseJumpController {
   public static void onMovementInput(MovementInputUpdateEvent event) {
     Player player = event.getEntity();
 
-    if (!player.getItemBySlot(EquipmentSlot.FEET).is(ModItems.HORSE_BOOTS.get()) || !player.onGround()) {
-      jumpTicks = 0;
-      pendingJumpScale = 0;
+    if (cooldown > 0) {
+      cooldown--;
       return;
     }
 
-    if (cooldown > 0) {
-      cooldown--;
+    if (!player.getItemBySlot(EquipmentSlot.FEET).is(ModItems.HORSE_BOOTS.get()) || !player.onGround()) {
+      jumpTicks = 0;
+      pendingJumpScale = 0;
+      jumpRidingScale = 0;
       return;
     }
 

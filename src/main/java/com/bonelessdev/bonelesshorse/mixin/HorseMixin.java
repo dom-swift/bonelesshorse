@@ -5,7 +5,7 @@ import javax.annotation.Nullable;
 
 import org.spongepowered.asm.mixin.Mixin;
 
-import com.bonelessdev.bonelesshorse.BonelessHorse;
+import com.bonelessdev.bonelesshorse.item.ModBlocks;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -17,7 +17,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.IShearable;
 
 @Mixin(Horse.class)
@@ -58,7 +57,7 @@ public abstract class HorseMixin implements IShearable {
       }
     }
 
-    level.setBlockAndUpdate(pos, BonelessHorse.LIQUID_HORSE.get().defaultBlockState());
+    level.setBlockAndUpdate(pos, ModBlocks.LIQUID_HORSE.get().defaultBlockState());
     return List.of(new ItemStack(Items.BONE, level.getRandom().nextIntBetweenInclusive(5, 10)));
   }
 }

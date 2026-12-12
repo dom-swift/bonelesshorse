@@ -1,5 +1,8 @@
 package com.bonelessdev.bonelesshorse;
 
+import com.bonelessdev.bonelesshorse.item.ModFluidTypes;
+import com.bonelessdev.bonelesshorse.item.ModFluids;
+
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
@@ -12,31 +15,31 @@ import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsE
 
 @EventBusSubscriber(modid = BonelessHorse.MODID, value = Dist.CLIENT)
 public class BonelessHorseClient {
-    @SubscribeEvent
-    static void registerClientExtensions(RegisterClientExtensionsEvent event) {
-        event.registerFluidType(new IClientFluidTypeExtensions() {
-            @Override
-            public ResourceLocation getStillTexture() {
-                return ResourceLocation.withDefaultNamespace("block/water_still");
-            }
+  @SubscribeEvent
+  static void registerClientExtensions(RegisterClientExtensionsEvent event) {
+    event.registerFluidType(new IClientFluidTypeExtensions() {
+      @Override
+      public ResourceLocation getStillTexture() {
+        return ResourceLocation.withDefaultNamespace("block/water_still");
+      }
 
-            @Override
-            public ResourceLocation getFlowingTexture() {
-                return ResourceLocation.withDefaultNamespace("block/water_flow");
-            }
+      @Override
+      public ResourceLocation getFlowingTexture() {
+        return ResourceLocation.withDefaultNamespace("block/water_flow");
+      }
 
-            @Override
-            public int getTintColor() {
-                return 0xFF79503A; // ARGB brown; the water textures supply transparency.
-            }
-        }, BonelessHorse.HORSE_FLUID_TYPE.get());
-    }
+      @Override
+      public int getTintColor() {
+        return 0xFF79503A; // ARGB brown; the water textures supply transparency.
+      }
+    }, ModFluidTypes.HORSE_FLUID_TYPE.get());
+  }
 
-    @SubscribeEvent
-    static void onClientSetup(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> {
-            ItemBlockRenderTypes.setRenderLayer(BonelessHorse.HORSE_SOURCE.get(), RenderType.translucent());
-            ItemBlockRenderTypes.setRenderLayer(BonelessHorse.HORSE_FLOWING.get(), RenderType.translucent());
-        });
-    }
+  @SubscribeEvent
+  static void onClientSetup(FMLClientSetupEvent event) {
+    event.enqueueWork(() -> {
+      ItemBlockRenderTypes.setRenderLayer(ModFluids.HORSE_SOURCE.get(), RenderType.translucent());
+      ItemBlockRenderTypes.setRenderLayer(ModFluids.HORSE_FLOWING.get(), RenderType.translucent());
+    });
+  }
 }

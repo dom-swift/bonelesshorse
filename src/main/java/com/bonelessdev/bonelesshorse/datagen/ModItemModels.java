@@ -14,7 +14,9 @@ public class ModItemModels extends ItemModelProvider {
 
   @Override
   protected void registerModels() {
+    basicItem(ModItems.GLUE.get());
     basicItem(ModItems.LIQUID_HORSE_BUCKET.get());
     basicItem(ModItems.HORSE_BOOTS.get());
+    basicItem(ModItems.GLUE_BOOTS.get());
   }
 }

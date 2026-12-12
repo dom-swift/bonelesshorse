@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "g": {
+      "item": "bonelesshorse:glue"
+    }
+  },
+  "pattern": [
+    "g g",
+    "g g"
+  ],
+  "result": {
+    "count": 1,
+    "id": "bonelesshorse:glue_boots"
+  }
+}
