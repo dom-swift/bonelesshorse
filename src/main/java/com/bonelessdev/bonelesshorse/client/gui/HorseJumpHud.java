@@ -32,7 +32,10 @@ public class HorseJumpHud {
 
   public static void render(GuiGraphics graphics, DeltaTracker delta) {
 
-    if (!Minecraft.getInstance().player.getItemBySlot(EquipmentSlot.FEET).is(ModItems.HORSE_BOOTS.get()))
+    var minecraft = Minecraft.getInstance();
+    if (minecraft.player == null || minecraft.options.hideGui || minecraft.player.isSpectator()
+        || minecraft.player.isPassenger()
+        || !minecraft.player.getItemBySlot(EquipmentSlot.FEET).is(ModItems.HORSE_BOOTS.get()))
       return;
 
     float scale = HorseJumpController.getJumpScale();
@@ -43,7 +46,7 @@ public class HorseJumpHud {
     int l = graphics.guiHeight() - 29;
     RenderSystem.enableBlend();
     graphics.blitSprite(JUMP_BAR_BACKGROUND_SPRITE, i, l, j, 5);
-    if (HorseJumpController.getCooldown() > 0) {
+    if (HorseJumpController.isOnCooldown()) {
       graphics.blitSprite(JUMP_BAR_COOLDOWN_SPRITE, i, l, j, 5);
     } else if (k > 0) {
       graphics.blitSprite(JUMP_BAR_PROGRESS_SPRITE, j, 5, 0, 0, i, l, k, 5);

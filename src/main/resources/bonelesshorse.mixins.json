@@ -3,7 +3,12 @@
   "package": "com.bonelessdev.bonelesshorse.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "HorseMixin"
+    "HorseMixin",
+    "LivingEntityMixin",
+    "WalkAnimationStateMixin"
+  ],
+  "client": [
+    "GlueGunHandRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

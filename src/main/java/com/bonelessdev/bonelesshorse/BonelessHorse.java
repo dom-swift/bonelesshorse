@@ -1,5 +1,6 @@
 package com.bonelessdev.bonelesshorse;
 
+import com.bonelessdev.bonelesshorse.entity.ModEntityTypes;
 import com.bonelessdev.bonelesshorse.item.ModArmorMaterials;
 import com.bonelessdev.bonelesshorse.item.ModBlocks;
 import com.bonelessdev.bonelesshorse.item.ModFluidTypes;
@@ -17,6 +18,7 @@ public class BonelessHorse {
     ModFluidTypes.FLUID_TYPES.register(modEventBus);
     ModFluids.FLUIDS.register(modEventBus);
     ModArmorMaterials.ARMOR_MATERIALS.register(modEventBus);
+    ModEntityTypes.ENTITY_TYPES.register(modEventBus);
     ModItems.ITEMS.register(modEventBus);
     ModBlocks.BLOCKS.register(modEventBus);
   }

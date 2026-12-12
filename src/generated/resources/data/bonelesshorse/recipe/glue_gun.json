@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "d": {
+      "item": "minecraft:dispenser"
+    },
+    "g": {
+      "item": "bonelesshorse:glue"
+    },
+    "l": {
+      "item": "minecraft:lever"
+    }
+  },
+  "pattern": [
+    "dgg",
+    "l  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "bonelesshorse:glue_gun"
+  }
+}
