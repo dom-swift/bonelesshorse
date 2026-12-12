@@ -8,6 +8,7 @@ A NeoForge mod for Minecraft 1.21.1 that lets you remove the bones from horses.
 - Collect liquid horse in a bucket.
 - Craft a horse spawn egg using eight bones around a liquid horse bucket.
 - Craft Horse Boots with bones and a liquid horse bucket for improved movement and a chargeable horse-style jump with its own HUD.
+- Cook horse eggs on a campfire to get glue, used for glue boots or to make and use the glue gun which stops enemies from moving.
 
 ## Building
 
