@@ -90,15 +90,7 @@ public class GlueGunItem extends ProjectileWeaponItem implements GeoItem {
 
             ItemStack projectile = player.getProjectile(stack);
 
-            if(projectile.isEmpty()){
-                player.displayClientMessage(
-                        Component.literal("No ammo to fire glue gun"), true
-                );
-            } else {
-
-                player.displayClientMessage(
-                        Component.literal("Glue gun fired"), true
-                );
+            if(!projectile.isEmpty()){
 
                 triggerAnim(
                         player,

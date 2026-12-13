@@ -1,5 +1,6 @@
-package com.bonelessdev.bonelesshorse;
+package com.bonelessdev.bonelesshorse.event;
 
+import com.bonelessdev.bonelesshorse.BonelessHorse;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.animal.horse.Horse;
 import net.minecraft.world.item.ItemStack;
@@ -8,7 +9,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
-@EventBusSubscriber(modid = "bonelesshorse")
+@EventBusSubscriber(modid = BonelessHorse.MODID)
 public class HorseShearingEvents {
   @SubscribeEvent
   public static void onHorseInteract(PlayerInteractEvent.EntityInteract event) {

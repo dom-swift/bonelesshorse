@@ -1,6 +1,7 @@
 package com.bonelessdev.bonelesshorse.datagen;
 
 import com.bonelessdev.bonelesshorse.BonelessHorse;
+import com.bonelessdev.bonelesshorse.entity.projectile.Glue;
 import com.bonelessdev.bonelesshorse.item.ModItems;
 
 import net.minecraft.data.PackOutput;

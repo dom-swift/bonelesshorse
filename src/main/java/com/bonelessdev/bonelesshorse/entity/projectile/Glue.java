@@ -4,6 +4,8 @@ import com.bonelessdev.bonelesshorse.entity.ModEntityTypes;
 import com.bonelessdev.bonelesshorse.entity.Glueable;
 import com.bonelessdev.bonelesshorse.item.ModItems;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.particles.ItemParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -19,6 +21,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 
 import javax.annotation.Nullable;
 
@@ -55,9 +58,29 @@ public class Glue extends ThrowableItemProjectile {
     }
 
     @Override
+    public void tick() {
+        Vec3 start = position();
+        super.tick();
+        if (level().isClientSide() && !isRemoved()) {
+            Vec3 travel = position().subtract(start);
+            // Fill the flight segment so fast shots leave a continuous trail.
+            int count = Math.min(12, Math.max(1, (int) Math.ceil(travel.length() / 0.25)));
+            ItemParticleOption particle = new ItemParticleOption(ParticleTypes.ITEM, getItem());
+            for (int i = 0; i < count; i++) {
+                Vec3 point = start.add(travel.scale((i + 0.5) / count));
+                level().addParticle(particle, point.x, point.y, point.z, 0.0, 0.0, 0.0);
+            }
+        }
+    }
+
+    @Override
     protected void onHit(HitResult result) {
         super.onHit(result);
-        if(!level().isClientSide()){
+        if (level() instanceof ServerLevel serverLevel) {
+            Vec3 impact = result.getLocation();
+            // Give point-blank hits feedback even when the projectile disappears before rendering.
+            serverLevel.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, getItem()),
+                    impact.x, impact.y, impact.z, 8, 0.08, 0.08, 0.08, 0.03);
             discard();
         }
     }

@@ -1,18 +1,19 @@
 package com.bonelessdev.bonelesshorse;
 
 import com.bonelessdev.bonelesshorse.entity.ModEntityTypes;
+import com.bonelessdev.bonelesshorse.client.renderer.GlueRenderer;
 import com.bonelessdev.bonelesshorse.item.ModFluidTypes;
 import com.bonelessdev.bonelesshorse.item.ModFluids;
 
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
@@ -40,7 +41,12 @@ public class BonelessHorseClient {
 
   @SubscribeEvent
   static void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
-    event.registerEntityRenderer(ModEntityTypes.GLUE.get(), ThrownItemRenderer::new);
+    event.registerEntityRenderer(ModEntityTypes.GLUE.get(), GlueRenderer::new);
+  }
+
+  @SubscribeEvent
+  static void registerAdditionalModels(ModelEvent.RegisterAdditional event) {
+    event.register(GlueRenderer.MODEL);
   }
 
   @SubscribeEvent

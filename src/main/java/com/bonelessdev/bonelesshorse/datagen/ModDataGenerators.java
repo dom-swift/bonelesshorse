@@ -18,6 +18,10 @@ public class ModDataGenerators {
         new ModItemModels(output, event.getExistingFileHelper()));
 
     generator.addProvider(
+        event.includeClient(),
+        new ModSpriteSources(output, event.getLookupProvider(), event.getExistingFileHelper()));
+
+    generator.addProvider(
         event.includeServer(),
         new ModRecipes(output, event.getLookupProvider()));
   }

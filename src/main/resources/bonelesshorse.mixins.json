@@ -8,7 +8,8 @@
     "WalkAnimationStateMixin"
   ],
   "client": [
-    "GlueGunHandRendererMixin"
+    "GlueGunHandRendererMixin",
+    "LivingEntityRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1
